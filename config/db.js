@@ -1,18 +1,45 @@
-const mysql = require("mysql2");
+const mysql =
+  require("mysql2");
 
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "Shreya2005@",
-  database: "cyber_db",
-});
+const connection =
+  mysql.createConnection({
 
-db.connect((err) => {
-  if (err) {
-    console.log("❌ Database connection failed:", err);
-  } else {
-    console.log("✅ MySQL Connected");
+    host:
+      process.env.DB_HOST,
+
+    user:
+      process.env.DB_USER,
+
+    password:
+      process.env.DB_PASSWORD,
+
+    database:
+      process.env.DB_NAME,
+
+    port:
+      process.env.DB_PORT || 3306,
+  });
+
+connection.connect(
+
+  (err) => {
+
+    if (err) {
+
+      console.log(
+        "Database Connection Failed ❌"
+      );
+
+      console.log(err);
+
+    } else {
+
+      console.log(
+        "MySQL Connected Successfully ✅"
+      );
+    }
   }
-});
+);
 
-module.exports = db;
+module.exports =
+  connection;
